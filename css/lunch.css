@@ -72,6 +72,38 @@
     border: 2px solid #d6336c;
 }
 
+
+/* ===== Фильтры ===== */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter {
+    padding: 8px 20px;
+    border: 1px solid #cccccc;
+    border-radius: 20px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    color: #222222;
+    background-color: white;
+    cursor: pointer;
+}
+
+.filter:hover {
+    border-color: #d6336c;
+}
+
+/* Активный фильтр */
+.filter.active {
+    border-color: #d6336c;
+    color: white;
+    background-color: #d6336c;
+}
+
 /* ===== Адаптивность ===== */
 
 @media (max-width: 800px) {
@@ -81,8 +113,12 @@
 }
 
 @media (max-width: 600px) {
-    .menu-section .section__title {
+    .section__title {
         text-align: center;
+    }
+
+    .filters {
+        justify-content: center;
     }
 
     .dishes {

@@ -23,18 +23,52 @@
 
     <main class="main">
         <section class="menu-section" id="soups">
-            <h2 class="section__title">Супы</h2>
+            <h2 class="section__title">Выберите суп</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="fish">рыбный</button>
+                <button type="button" class="filter" data-kind="meat">мясной</button>
+                <button type="button" class="filter" data-kind="veg">вегетарианский</button>
+            </div>
             <div class="dishes" data-category="soup"></div>
         </section>
 
         <section class="menu-section" id="main-dishes">
-            <h2 class="section__title">Главные блюда</h2>
+            <h2 class="section__title">Выберите главное блюдо</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="fish">рыбное</button>
+                <button type="button" class="filter" data-kind="meat">мясное</button>
+                <button type="button" class="filter" data-kind="veg">вегетарианское</button>
+            </div>
             <div class="dishes" data-category="main"></div>
         </section>
 
+        <section class="menu-section" id="salads">
+            <h2 class="section__title">Выберите салат или стартер</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="fish">рыбный</button>
+                <button type="button" class="filter" data-kind="meat">мясной</button>
+                <button type="button" class="filter" data-kind="veg">вегетарианский</button>
+            </div>
+            <div class="dishes" data-category="salad"></div>
+        </section>
+
         <section class="menu-section" id="drinks">
-            <h2 class="section__title">Напитки</h2>
+            <h2 class="section__title">Выберите напиток</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="cold">холодный</button>
+                <button type="button" class="filter" data-kind="hot">горячий</button>
+            </div>
             <div class="dishes" data-category="drink"></div>
+        </section>
+
+        <section class="menu-section" id="desserts">
+            <h2 class="section__title">Выберите десерт</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="small">маленькая порция</button>
+                <button type="button" class="filter" data-kind="medium">средняя порция</button>
+                <button type="button" class="filter" data-kind="large">большая порция</button>
+            </div>
+            <div class="dishes" data-category="dessert"></div>
         </section>
     </main>
 
@@ -56,10 +90,20 @@
                     <p class="order-summary__value">Блюдо не выбрано</p>
                     <input type="hidden" name="main_dish" value="">
                 </div>
+                <div class="order-summary__category" data-category="salad" data-empty="Блюдо не выбрано">
+                    <p class="order-summary__title">Салат или стартер</p>
+                    <p class="order-summary__value">Блюдо не выбрано</p>
+                    <input type="hidden" name="salad" value="">
+                </div>
                 <div class="order-summary__category" data-category="drink" data-empty="Напиток не выбран">
                     <p class="order-summary__title">Напиток</p>
                     <p class="order-summary__value">Напиток не выбран</p>
                     <input type="hidden" name="drink" value="">
+                </div>
+                <div class="order-summary__category" data-category="dessert" data-empty="Блюдо не выбрано">
+                    <p class="order-summary__title">Десерт</p>
+                    <p class="order-summary__value">Блюдо не выбрано</p>
+                    <input type="hidden" name="dessert" value="">
                 </div>
 
                 <div class="order-summary__total">
@@ -128,5 +172,6 @@
     <script src="js/dishes.js"></script>
     <script src="js/display.js"></script>
     <script src="js/order.js"></script>
+    <script src="js/filter.js"></script>
 </body>
 </html>
