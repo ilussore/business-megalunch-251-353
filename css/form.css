@@ -152,6 +152,47 @@
     color: #d6336c;
 }
 
+
+/* ===== Уведомление ===== */
+
+/* Поверх страницы, по центру, не двигается при прокрутке */
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1000;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 25px;
+    text-align: center;
+    background-color: white;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.notification__text {
+    margin: 0 0 25px 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.notification__button {
+    padding: 10px 35px;
+    border: 2px solid #d6336c;
+    border-radius: 10px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    color: #222222;
+    background-color: white;
+    cursor: pointer;
+}
+
+.notification__button:hover {
+    color: white;
+    background-color: #d6336c;
+}
+
 /* ===== Адаптивность формы ===== */
 
 @media (max-width: 800px) {
