@@ -121,6 +121,37 @@
     opacity: 0.85;
 }
 
+/* ===== Раздел «Ваш заказ» ===== */
+
+.order-summary__empty {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+.order-summary__category,
+.order-summary__total {
+    margin-bottom: 15px;
+}
+
+.order-summary__title {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.order-summary__value {
+    margin: 0;
+    font-size: 16px;
+    color: #444444;
+}
+
+.order-summary__total-value {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #d6336c;
+}
+
 /* ===== Адаптивность формы ===== */
 
 @media (max-width: 800px) {

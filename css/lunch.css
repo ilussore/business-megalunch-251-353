@@ -67,6 +67,11 @@
     cursor: pointer;
 }
 
+/* Выбранное блюдо выделено рамкой, как при наведении */
+.dish_selected {
+    border: 2px solid #d6336c;
+}
+
 /* ===== Адаптивность ===== */
 
 @media (max-width: 800px) {
