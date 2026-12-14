@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/lunch.css">
+    <link rel="stylesheet" href="css/form.css">
 </head>
 <body>
     <header class="header">
@@ -165,6 +166,95 @@
             </div>
         </section>
     </main>
+
+    <section class="order">
+        <h2 class="section__title">Оформление заказа</h2>
+        <form class="order-form" action="https://httpbin.org/post" method="POST">
+            <div class="order-form__column">
+                <h3 class="order-form__title">Ваш заказ</h3>
+
+                <label for="soup" class="order-form__label">Выберите суп</label>
+                <select id="soup" name="soup" class="order-form__field" required>
+                    <option value="">Не выбран</option>
+                    <option value="gazpacho">Гаспачо</option>
+                    <option value="ramen">Рамен с курицей</option>
+                    <option value="tom_yum">Том ям с креветками</option>
+                    <option value="chicken_soup">Куриный суп с лапшой</option>
+                    <option value="mushroom_soup">Грибной крем-суп</option>
+                    <option value="norwegian_soup">Норвежский суп с лососем</option>
+                </select>
+
+                <label for="main-dish" class="order-form__label">Выберите главное блюдо</label>
+                <select id="main-dish" name="main_dish" class="order-form__field" required>
+                    <option value="">Не выбрано</option>
+                    <option value="lasagna">Лазанья болоньезе</option>
+                    <option value="pizza">Пицца Маргарита</option>
+                    <option value="shrimp_pasta">Паста с креветками в сливочном соусе</option>
+                    <option value="chicken_cutlets">Куриные котлеты с картофельным пюре</option>
+                    <option value="fish_cutlet_rice">Рыбная котлета с рисом</option>
+                    <option value="fried_potatoes">Жареный картофель с грибами</option>
+                </select>
+
+                <label for="drink" class="order-form__label">Выберите напиток</label>
+                <select id="drink" name="drink" class="order-form__field" required>
+                    <option value="">Не выбран</option>
+                    <option value="orange_juice">Апельсиновый сок</option>
+                    <option value="apple_juice">Яблочный сок</option>
+                    <option value="carrot_juice">Морковный сок</option>
+                    <option value="black_tea">Чай чёрный</option>
+                    <option value="green_tea">Чай зелёный</option>
+                    <option value="cappuccino">Капучино</option>
+                </select>
+
+                <label for="comment" class="order-form__label">Комментарий к заказу</label>
+                <textarea id="comment" name="comment" class="order-form__field order-form__textarea"
+                    placeholder="Например: без лука, приборы на 2 человек"></textarea>
+            </div>
+
+            <div class="order-form__column">
+                <h3 class="order-form__title">Данные клиента</h3>
+
+                <label for="name" class="order-form__label">Имя</label>
+                <input type="text" id="name" name="name" class="order-form__field" placeholder="Иван" required>
+
+                <label for="email" class="order-form__label">Email</label>
+                <input type="email" id="email" name="email" class="order-form__field" placeholder="ivan@mail.ru" required>
+
+                <div class="order-form__checkbox">
+                    <input type="checkbox" id="subscribe" name="subscribe" value="yes" checked>
+                    <label for="subscribe">Получать новости и акции на email</label>
+                </div>
+
+                <label for="phone" class="order-form__label">Телефон</label>
+                <input type="tel" id="phone" name="phone" class="order-form__field" placeholder="+7 (900) 000-00-00" required>
+
+                <label for="address" class="order-form__label">Адрес доставки</label>
+                <input type="text" id="address" name="address" class="order-form__field"
+                    placeholder="ул. Большая Семёновская, д. 38, офис 5" required>
+
+                <fieldset class="order-form__fieldset">
+                    <legend class="order-form__legend">Время доставки</legend>
+                    <div class="order-form__radio">
+                        <input type="radio" id="delivery-now" name="delivery_type" value="now" required>
+                        <label for="delivery-now">Как можно скорее</label>
+                    </div>
+                    <div class="order-form__radio">
+                        <input type="radio" id="delivery-by-time" name="delivery_type" value="by_time">
+                        <label for="delivery-by-time">Ко времени</label>
+                    </div>
+                </fieldset>
+
+                <label for="delivery-time" class="order-form__label">Укажите время доставки</label>
+                <input type="time" id="delivery-time" name="delivery_time" class="order-form__field"
+                    min="07:00" max="23:00" step="300">
+
+                <div class="order-form__buttons">
+                    <button type="reset" class="order-form__button order-form__button_reset">Сбросить</button>
+                    <button type="submit" class="order-form__button order-form__button_submit">Отправить</button>
+                </div>
+            </div>
+        </form>
+    </section>
 
     <footer class="footer" id="contacts">
         <p class="footer__text">Бизнес-Мегаланч - доставка бизнес-ланчей по Москве</p>
