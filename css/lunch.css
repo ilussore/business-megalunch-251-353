@@ -1,0 +1,86 @@
+/* ===== Стили страницы «Собрать ланч» ===== */
+
+/* Блок со всеми блюдами раздела - сетка из 3 колонок */
+.dishes {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+/* Карточка одного блюда - флекс-колонка */
+.dish {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 40px;
+    border: 2px solid transparent;
+    border-radius: 35px;
+    cursor: pointer;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+    background-color: white;
+}
+
+.dish:hover {
+    border: 2px solid #d6336c;
+}
+
+/* Контекстный селектор: кнопка внутри блюда, на которое навели мышь */
+.dish:hover .dish__button {
+    background-color: #d6336c;
+    color: white;
+}
+
+.dish__img {
+    width: 100%;
+    height: auto;
+    border-radius: 35px;
+}
+
+.dish__price {
+    margin: 15px 0 5px 0;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* flex-grow растягивает название, поэтому вес и кнопка
+   у всех карточек в строке стоят на одном уровне */
+.dish__name {
+    flex-grow: 1;
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+
+.dish__weight {
+    margin: 0;
+    font-size: 16px;
+    color: gray;
+}
+
+.dish__button {
+    margin-top: 15px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    color: #222222;
+    background-color: #f1eee9;
+    cursor: pointer;
+}
+
+/* ===== Адаптивность ===== */
+
+@media (max-width: 800px) {
+    .dishes {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-section .section__title {
+        text-align: center;
+    }
+
+    .dishes {
+        grid-template-columns: 1fr;
+    }
+}

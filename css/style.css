@@ -7,6 +7,10 @@
 body {
     margin: 0;
     padding: 0;
+    /* Футер всегда внизу: body - флекс-колонка на всю высоту окна */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     font-family: 'Rubik', sans-serif;
     font-size: 16px;
     font-weight: 400;
@@ -33,10 +37,12 @@ body {
 .nav {
     margin: 0;
     padding: 0;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .nav__link {
-    margin-right: 25px;
     font-family: 'Rubik', sans-serif;
     font-size: 18px;
     color: #222222;
@@ -47,9 +53,16 @@ body {
     color: #d6336c;
 }
 
+/* Активный пункт меню (текущая страница) */
+.nav__link.active {
+    color: #d6336c;
+}
+
 /* ===== Основное содержимое ===== */
 
 .main {
+    flex: 1;
+    width: 100%;
     margin: 0 auto;
     padding: 20px 40px;
     max-width: 1200px;
@@ -126,4 +139,57 @@ body {
 
 .footer__link:hover {
     color: #d6336c;
+}
+
+/* ===== Адаптивность главной страницы ===== */
+
+@media (max-width: 800px) {
+    .about__img {
+        width: 500px;
+    }
+
+    .nav {
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 600px) {
+    .header,
+    .main,
+    .footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .header__title {
+        text-align: center;
+    }
+
+    .nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav__link {
+        font-size: 22px;
+    }
+
+    .about__img {
+        width: 100%;
+    }
+
+    .popular__table {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .popular__table {
+        font-size: 14px;
+    }
+
+    .popular__table th,
+    .popular__table td {
+        padding: 8px 6px;
+    }
 }
