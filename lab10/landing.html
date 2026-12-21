@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Бизнес-Мегаланч готовит горячие обеды и доставляет их в офисы Москвы. Соберите ланч по своему вкусу.">
+    <title>Бизнес-Мегаланч — обеды в офис в Москве</title>
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+    <header id="top">
+        <nav class="navbar navbar-expand-lg py-3" aria-label="Основное меню">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#top" aria-current="page">
+                    <svg class="logo" viewBox="0 0 46 46" aria-hidden="true">
+                        <circle cx="23" cy="23" r="23" fill="currentColor"></circle>
+                        <path d="M10 28h26M13 25a10 10 0 0 1 20 0M19 32h8M23 15v-3m-2 0h4"
+                              stroke="white" fill="none" stroke-width="2.6" stroke-linecap="round"></path>
+                    </svg>
+                    Бизнес-Мегаланч
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation"
+                        aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navigation">
+                    <ul class="navbar-nav mx-auto gap-lg-3 py-3 py-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lunch.html">Собрать ланч</a></li>
+                        <li class="nav-item"><a class="nav-link" href="orders.html">Заказы</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                    </ul>
+                    <a class="btn btn-cart rounded-pill d-inline-flex align-items-center gap-2" href="checkout.html">
+                        <svg viewBox="0 0 24 24" class="line-icon" aria-hidden="true">
+                            <path d="M5 8h14l1.5 13h-17L5 8ZM9 10V6a3 3 0 0 1 6 0v4"></path>
+                        </svg>
+                        Оформить заказ
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+                    <div class="col-lg-6 text-center text-lg-start">
+                        <p class="location d-inline-flex align-items-center gap-2 fw-medium">
+                            <svg viewBox="0 0 24 24" class="line-icon" aria-hidden="true">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="2.7"></circle>
+                            </svg>
+                            Доставка по Москве
+                        </p>
+                        <h1>Бизнес-ланчи<br><span>в ваш офис</span></h1>
+                        <p class="intro mx-auto mx-lg-0">В «Бизнес-Мегаланч» мы готовим каждое утро. Выберите любимые блюда, а мы привезём обед к вашему перерыву.</p>
+                        <a class="btn btn-brand rounded-pill" href="lunch.html">Собрать ланч
+                            <svg viewBox="0 0 24 24" class="line-icon ms-2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="plate position-relative mx-auto">
+                            <img class="w-100" src="images/menu/salads/egg_salad.jpg" width="600" height="600" alt="Салат со свежими овощами, яйцом и кунжутом">
+                            <svg class="rays position-absolute" viewBox="0 0 90 84" aria-hidden="true">
+                                <path d="M8 62q19 1 38 12M28 25l32 29M73 8l6 29" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+                            </svg>
+                            <div class="stamp position-absolute text-center d-flex flex-column align-items-center justify-content-center">
+                                <span>Доставим за</span>
+                                <strong>45 мин</strong>
+                                <span>в пределах МКАД</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits container" aria-label="Преимущества">
+            <div class="row gy-4">
+                <div class="col-md-4 d-flex gap-3">
+                    <div class="symbol rounded-circle d-flex align-items-center justify-content-center">
+                        <svg class="line-icon" viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M6 22C-1 5 19 10 26 3c3 14-1 24-16 21M4 28l15-14"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Свежие продукты</h2>
+                        <p>Готовим супы, горячее и салаты в день заказа.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex gap-3">
+                    <div class="symbol rounded-circle d-flex align-items-center justify-content-center">
+                        <svg class="line-icon" viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M4 14h24c0 6-5 12-12 12S4 20 4 14ZM11 28h10M10 10c-4-3 3-4 0-7m6 7c-4-3 3-4 0-7m6 7c-4-3 3-4 0-7"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Пять вариантов комбо</h2>
+                        <p>К любому ланчу можно добавить десерт.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex gap-3">
+                    <div class="symbol rounded-circle d-flex align-items-center justify-content-center">
+                        <svg class="line-icon" viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M4 20h-1V7h16v13H11m8-9h6l4 6v5h-2m-7 0h-2m-15-9h7M3 17h4"></path>
+                            <circle cx="8" cy="23" r="3.3"></circle>
+                            <circle cx="23.5" cy="23" r="3.3"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Бесплатная доставка</h2>
+                        <p>При заказе от 1 000 ₽ привезём обед бесплатно.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="cta row g-0 overflow-hidden align-items-stretch">
+                <div class="col-md-6 p-4 p-lg-5 align-self-center">
+                    <h2>Что сегодня на обед?</h2>
+                    <p class="mb-4">Начните с главного блюда и напитка или выберите суп, салат и напиток.</p>
+                    <a href="lunch.html" class="btn btn-light rounded-pill">Собрать ланч
+                        <svg viewBox="0 0 24 24" class="line-icon ms-2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg>
+                    </a>
+                </div>
+                <div class="col-md-6 position-relative">
+                    <img alt="Готовые обеды на столе" class="w-100 h-100 object-fit-cover" src="images/lunch.jpg" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="container">
+            <div class="row gy-4 justify-content-between">
+                <div class="col-lg-5">
+                    <h2>Связаться с нами</h2>
+                    <p>Есть вопрос о меню или доставке в офис?<br>Мы на связи каждый день с 7:00 до 23:00.</p>
+                    <address class="d-flex flex-column align-items-start gap-2 mt-4">
+                        <a class="fs-4 fw-semibold" href="tel:+74950000000">+7 (495) 000-00-00</a>
+                        <a id="email-link" href="mailto:info@megalunch.example">info@megalunch.example</a>
+                        <span>Москва, ул. Большая Семёновская, д. 38</span>
+                    </address>
+                </div>
+                <div class="col-lg-6">
+                    <form id="feedback" class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="visitor" class="form-label">Имя</label>
+                            <input class="form-control" id="visitor" name="visitor" autocomplete="name" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="reply" class="form-label">Электронная почта</label>
+                            <input class="form-control" type="email" id="reply" name="reply" autocomplete="email" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label">Сообщение</label>
+                            <textarea class="form-control" id="message" name="message" rows="4" maxlength="800" required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-brand rounded-pill" type="submit">Подготовить письмо</button>
+                            <p class="mt-2 mb-0 small" id="feedback-status" role="status">Для отправки откроется ваша почтовая программа.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white py-4">
+        <div class="container d-flex justify-content-between gap-3 flex-wrap">
+            <span>© Бизнес-Мегаланч</span>
+            <a href="#top" class="link-light text-decoration-none">Наверх ↑</a>
+        </div>
+    </footer>
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+</html>

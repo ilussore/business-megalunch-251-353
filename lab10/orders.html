@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы — Бизнес-Мегаланч</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/orders.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Бизнес-Мегаланч</h1>
+        <nav class="nav">
+            <a href="index.html" class="nav__link">Главная</a>
+            <a href="landing.html" class="nav__link">О нас</a>
+            <a href="lunch.html" class="nav__link">Собрать ланч</a>
+            <a href="checkout.html" class="nav__link">Оформить заказ</a>
+            <a href="orders.html" class="nav__link active" aria-current="page">Заказы</a>
+            <a href="#contacts" class="nav__link">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <h2 class="section__title">История заказов</h2>
+        <div id="menu-status" class="menu-status" role="status">
+            <span>Загружаем меню…</span>
+            <button type="button" id="retry" hidden>Повторить запрос</button>
+        </div>
+        <div class="api-access" hidden>
+            <form id="key-form">
+                <label for="api-key">Доступ к заказам</label>
+                <input type="password" id="api-key" autocomplete="off" placeholder="Ключ API из СДО" required>
+                <button type="submit">Применить ключ</button>
+                <button type="button" id="forget-key" hidden>Забыть ключ</button>
+            </form>
+            <small id="key-status" role="status">Ключ нужен для работы с заказами и хранится только в этой вкладке.</small>
+        </div>
+        <p id="orders-status" class="notice" role="status" hidden></p>
+        <p id="no-orders" hidden>Вы ещё ничего не заказывали. <a href="lunch.html">Собрать ланч</a></p>
+        <table class="history" hidden>
+            <thead>
+                <tr>
+                    <th scope="col">№</th>
+                    <th scope="col">Дата оформления</th>
+                    <th scope="col">Состав заказа</th>
+                    <th scope="col">Стоимость</th>
+                    <th scope="col">Время доставки</th>
+                    <th scope="col">Действия</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
+
+    <template id="actions">
+        <div class="actions">
+            <button type="button" data-action="view" title="Подробнее" aria-label="Подробнее">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </button>
+            <button type="button" data-action="edit" title="Редактирование" aria-label="Редактирование">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 21l5-1L21 7l-4-4L4 16ZM14 6l4 4"></path>
+                </svg>
+            </button>
+            <button type="button" data-action="delete" title="Удаление" aria-label="Удаление">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"></path>
+                </svg>
+            </button>
+        </div>
+    </template>
+
+    <dialog id="order-dialog" aria-labelledby="modal-title">
+        <div class="modal-heading">
+            <h2 id="modal-title">Просмотр заказа</h2>
+            <button type="button" class="close" aria-label="Закрыть">×</button>
+        </div>
+        <form id="modal-form" method="dialog" novalidate>
+            <div id="order-info">
+                <p class="pair">Дата оформления <span id="order-date"></span></p>
+                <h3>Доставка</h3>
+                <dl id="recipient"></dl>
+                <div id="edit-fields">
+                    <label class="pair">Имя получателя
+                        <input class="order-form__field" name="full_name" required>
+                    </label>
+                    <label class="pair">Адрес доставки
+                        <input class="order-form__field" name="delivery_address" required>
+                    </label>
+                    <fieldset>
+                        <legend>Тип доставки</legend>
+                        <label><input type="radio" name="delivery_type" value="now" required> Как можно скорее</label>
+                        <label><input type="radio" name="delivery_type" value="by_time"> Ко времени</label>
+                    </fieldset>
+                    <label class="pair">Время доставки
+                        <input class="order-form__field" type="time" min="07:00" max="23:00" step="300" name="delivery_time">
+                    </label>
+                    <label class="pair">Телефон
+                        <input class="order-form__field" type="tel" name="phone" required>
+                    </label>
+                    <label class="pair">Email
+                        <input class="order-form__field" type="email" name="email" required>
+                    </label>
+                    <label class="comment">Комментарий
+                        <textarea class="order-form__field" name="comment"></textarea>
+                    </label>
+                </div>
+                <h3>Состав заказа</h3>
+                <dl id="order-items"></dl>
+                <strong id="order-price"></strong>
+            </div>
+            <p id="confirm-delete">Вы уверены, что хотите удалить заказ?</p>
+            <p role="alert" id="modal-error" hidden></p>
+            <div class="modal-actions">
+                <button type="button" id="cancel">Отмена</button>
+                <button type="submit" id="confirm">Ок</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="footer" id="contacts">
+        <p class="footer__text">Бизнес-Мегаланч - доставка бизнес-ланчей по Москве</p>
+        <p class="footer__text">Адрес кухни: г. Москва, ул. Большая Семёновская, д. 38</p>
+        <p class="footer__text">Телефон: <a href="tel:+74950000000" class="footer__link">+7 (495) 000-00-00</a></p>
+        <p class="footer__text">Email: <a href="mailto:info@megalunch.example" class="footer__link">info@megalunch.example</a></p>
+        <p class="footer__text">Работаем ежедневно с 7:00 до 23:00</p>
+    </footer>
+
+    <script src="js/dishes.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/delivery.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

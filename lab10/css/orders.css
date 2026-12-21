@@ -1,0 +1,219 @@
+.history {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+    line-height: 1.45;
+}
+
+.history th, .history td {
+    border-block: 1px solid #ddd;
+    padding: 18px 12px;
+    text-align: center;
+}
+
+.history th {
+    font-weight: 500;
+}
+
+.history td:nth-child(3), .history th:nth-child(3) {
+    width: 36%;
+    text-align: left;
+}
+
+.history td:nth-child(4) {
+    white-space: nowrap;
+}
+
+.actions, .modal-actions, .modal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actions button, .close, .modal-actions button {
+    border: 0;
+    border-radius: 9px;
+    padding: 9px;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.actions svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.actions button:hover, .close:hover {
+    color: #b32053;
+    background: #ffe6ee;
+}
+
+#order-dialog {
+    width: min(94%, 660px);
+    max-height: 92dvh;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 20px;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+#order-dialog::backdrop {
+    background: rgb(0 0 0 / 45%);
+}
+
+#order-dialog[data-action="delete"] {
+    width: min(94%, 500px);
+}
+
+.modal-heading, .modal-actions {
+    position: sticky;
+    background: white;
+    padding: 15px 0;
+    gap: 10px;
+}
+
+.modal-heading {
+    top: 0;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+}
+
+.modal-heading h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.close {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.modal-actions {
+    bottom: 0;
+    margin-top: 20px;
+    justify-content: flex-end;
+    border-top: 1px solid #ddd;
+}
+
+.modal-actions button {
+    padding: 11px 22px;
+    background: #f1eee9;
+}
+
+#confirm {
+    background: #bf2257;
+    color: white;
+}
+
+.modal-actions button:hover {
+    filter: brightness(.9);
+}
+
+.pair, #order-dialog dl {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+#order-dialog dd {
+    margin: 0;
+    white-space: pre-line;
+}
+
+#order-dialog h3, .comment {
+    display: block;
+    margin: 20px 0 12px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+#edit-fields fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+#edit-fields textarea {
+    margin-top: 8px;
+    height: 76px;
+    resize: vertical;
+}
+
+#modal-error {
+    color: #a31b4a;
+}
+
+@media (max-width: 900px) {
+    .history, .history tbody, .history tr {
+        display: block;
+    }
+
+    .history thead {
+        display: none;
+    }
+
+    .history tr {
+        margin-bottom: 18px;
+        padding: 10px 18px;
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 16px;
+    }
+
+    .history td, .history td:nth-child(3) {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 35% 1fr;
+        text-align: left;
+        gap: 12px;
+        padding: 8px 0;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .history td::before {
+        content: attr(data-title);
+        color: #666;
+        font-size: 14px;
+    }
+
+    .actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 520px) {
+    #order-dialog {
+        padding: 0 15px;
+    }
+
+    .pair, #order-dialog dl {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    #order-dialog dt {
+        color: #666;
+    }
+
+    #order-dialog dd {
+        margin-bottom: 6px;
+    }
+
+    .modal-actions button {
+        padding-inline: 14px;
+    }
+}

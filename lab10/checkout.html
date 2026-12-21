@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформить заказ — Бизнес-Мегаланч</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lunch.css">
+    <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Бизнес-Мегаланч</h1>
+        <nav class="nav">
+            <a href="index.html" class="nav__link">Главная</a>
+            <a href="landing.html" class="nav__link">О нас</a>
+            <a href="lunch.html" class="nav__link">Собрать ланч</a>
+            <a href="checkout.html" class="nav__link active" aria-current="page">Оформить заказ</a>
+            <a href="orders.html" class="nav__link">Заказы</a>
+            <a href="#contacts" class="nav__link">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div id="menu-status" class="menu-status" role="status">
+            <span>Загружаем меню…</span>
+            <button type="button" id="retry" hidden>Повторить запрос</button>
+        </div>
+        <section>
+            <h2 class="section__title">Состав заказа</h2>
+            <p id="empty-cart" hidden>Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу <a href="lunch.html">Собрать ланч</a>.</p>
+            <div class="dishes" id="cart"></div>
+        </section>
+        <div class="api-access" hidden>
+            <form id="key-form">
+                <label for="api-key">Доступ к заказам</label>
+                <input type="password" id="api-key" autocomplete="off" placeholder="Ключ API из СДО" required>
+                <button type="submit">Применить ключ</button>
+                <button type="button" id="forget-key" hidden>Забыть ключ</button>
+            </form>
+            <small id="key-status" role="status">Ключ нужен для работы с заказами и хранится только в этой вкладке.</small>
+        </div>
+    </main>
+
+    <section class="order">
+        <h2 class="section__title">Оформление заказа</h2>
+        <form class="order-form" method="post" novalidate>
+            <div class="order-form__column">
+                <h3 class="order-form__title">Ваш заказ</h3>
+
+                <div class="order-summary__category" data-category="soup" data-empty="Не выбран">
+                    <p class="order-summary__title">Суп</p>
+                    <p class="order-summary__value">Не выбран</p>
+                </div>
+                <div class="order-summary__category" data-category="main" data-empty="Не выбрано">
+                    <p class="order-summary__title">Главное блюдо</p>
+                    <p class="order-summary__value">Не выбрано</p>
+                </div>
+                <div class="order-summary__category" data-category="salad" data-empty="Не выбран">
+                    <p class="order-summary__title">Салат или стартер</p>
+                    <p class="order-summary__value">Не выбран</p>
+                </div>
+                <div class="order-summary__category" data-category="drink" data-empty="Не выбран">
+                    <p class="order-summary__title">Напиток</p>
+                    <p class="order-summary__value">Не выбран</p>
+                </div>
+                <div class="order-summary__category" data-category="dessert" data-empty="Не выбран">
+                    <p class="order-summary__title">Десерт</p>
+                    <p class="order-summary__value">Не выбран</p>
+                </div>
+
+                <div class="order-summary__total">
+                    <p class="order-summary__title">Стоимость заказа</p>
+                    <p class="order-summary__total-value">0 ₽</p>
+                </div>
+
+                <label for="comment" class="order-form__label">Комментарий к заказу</label>
+                <textarea id="comment" name="comment" class="order-form__field order-form__textarea"
+                    placeholder="Например: без лука, приборы на 2 человек"></textarea>
+            </div>
+
+            <div class="order-form__column">
+                <h3 class="order-form__title">Данные клиента</h3>
+
+                <label for="name" class="order-form__label">Имя</label>
+                <input type="text" id="name" name="full_name" autocomplete="name" class="order-form__field" placeholder="Иван" required>
+
+                <label for="email" class="order-form__label">Email</label>
+                <input type="email" id="email" name="email" class="order-form__field" placeholder="ivan@mail.ru" required>
+
+                <div class="order-form__checkbox">
+                    <input type="checkbox" id="subscribe" name="subscribe" value="1" checked>
+                    <label for="subscribe">Получать новости и акции на email</label>
+                </div>
+
+                <label for="phone" class="order-form__label">Телефон</label>
+                <input type="tel" id="phone" name="phone" class="order-form__field" placeholder="+7 (900) 000-00-00" required>
+
+                <label for="address" class="order-form__label">Адрес доставки</label>
+                <input type="text" id="address" name="delivery_address" class="order-form__field"
+                    placeholder="ул. Большая Семёновская, д. 38, офис 5" required>
+                <small>Доставляем только по Москве</small>
+
+                <fieldset class="order-form__fieldset">
+                    <legend class="order-form__legend">Время доставки</legend>
+                    <div class="order-form__radio">
+                        <input type="radio" id="delivery-now" name="delivery_type" value="now" required>
+                        <label for="delivery-now">Как можно скорее</label>
+                    </div>
+                    <div class="order-form__radio">
+                        <input type="radio" id="delivery-by-time" name="delivery_type" value="by_time">
+                        <label for="delivery-by-time">Ко времени</label>
+                    </div>
+                </fieldset>
+
+                <label for="delivery-time" class="order-form__label">Укажите время доставки</label>
+                <input type="time" id="delivery-time" name="delivery_time" class="order-form__field"
+                    min="07:00" max="23:00" step="300" disabled>
+                <small>С 7:00 до 23:00 по Москве с шагом в 5 минут</small>
+
+                <div class="order-form__buttons">
+                    <button type="reset" class="order-form__button order-form__button_reset">Сбросить</button>
+                    <button type="submit" class="order-form__button order-form__button_submit" disabled>Отправить</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <footer class="footer" id="contacts">
+        <p class="footer__text">Бизнес-Мегаланч - доставка бизнес-ланчей по Москве</p>
+        <p class="footer__text">Адрес кухни: г. Москва, ул. Большая Семёновская, д. 38</p>
+        <p class="footer__text">Телефон: <a href="tel:+74950000000" class="footer__link">+7 (495) 000-00-00</a></p>
+        <p class="footer__text">Email: <a href="mailto:info@megalunch.example" class="footer__link">info@megalunch.example</a></p>
+        <p class="footer__text">Работаем ежедневно с 7:00 до 23:00</p>
+    </footer>
+
+    <script src="js/dishes.js"></script>
+    <script src="js/display.js"></script>
+    <script src="js/order.js"></script>
+    <script src="js/check.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/delivery.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>
