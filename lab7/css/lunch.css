@@ -1,0 +1,223 @@
+/* ===== Стили страницы «Собрать ланч» ===== */
+
+/* Блок со всеми блюдами раздела - сетка из 3 колонок */
+.dishes {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+/* Карточка одного блюда - флекс-колонка */
+.dish {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 40px;
+    border: 2px solid transparent;
+    border-radius: 35px;
+    cursor: pointer;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+    background-color: white;
+}
+
+.dish:hover {
+    border: 2px solid #d6336c;
+}
+
+/* Контекстный селектор: кнопка внутри блюда, на которое навели мышь */
+.dish:hover .dish__button {
+    background-color: #d6336c;
+    color: white;
+}
+
+.dish__img {
+    width: 100%;
+    height: auto;
+    border-radius: 35px;
+}
+
+.dish__price {
+    margin: 15px 0 5px 0;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* flex-grow растягивает название, поэтому вес и кнопка
+   у всех карточек в строке стоят на одном уровне */
+.dish__name {
+    flex-grow: 1;
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+
+.dish__weight {
+    margin: 0;
+    font-size: 16px;
+    color: gray;
+}
+
+.dish__button {
+    margin-top: 15px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    color: #222222;
+    background-color: #f1eee9;
+    cursor: pointer;
+}
+
+/* Выбранное блюдо выделено рамкой, как при наведении */
+.dish_selected {
+    border: 2px solid #d6336c;
+}
+
+
+/* ===== Фильтры ===== */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter {
+    padding: 8px 20px;
+    border: 1px solid #cccccc;
+    border-radius: 20px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    color: #222222;
+    background-color: white;
+    cursor: pointer;
+}
+
+.filter:hover {
+    border-color: #d6336c;
+}
+
+/* Активный фильтр */
+.filter.active {
+    border-color: #d6336c;
+    color: white;
+    background-color: #d6336c;
+}
+
+
+/* ===== Блок с вариантами комбо ===== */
+
+.combos__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.combo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 25px 10px;
+    border-radius: 35px;
+    background-color: white;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+}
+
+.combo_dessert {
+    border: 2px dashed #d6336c;
+    align-items: center;
+}
+
+.combo__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 72px;
+    text-align: center;
+}
+
+.combo__img {
+    width: 60px;
+    height: 60px;
+    transition: transform 0.3s;
+}
+
+/* Блок десерта шире, чтобы подпись помещалась */
+.combo_dessert .combo__item {
+    width: 180px;
+}
+
+/* При наведении картинка поднимается и увеличивается */
+.combo__img:hover {
+    transform: translateY(-8px) scale(1.15);
+}
+
+.combo__caption {
+    margin: 8px 0 0 0;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Подпись про десерт - на 2 пункта меньше */
+.combo__note {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: gray;
+}
+
+/* ===== Адаптивность ===== */
+
+@media (max-width: 800px) {
+    .dishes,
+    .combos__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .section__title {
+        text-align: center;
+    }
+
+    .filters {
+        justify-content: center;
+    }
+
+    .dishes,
+    .combos__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.dish {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dish__img {
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.dish_selected .dish__button {
+    background-color: #d6336c;
+    color: white;
+}
+
+@media (min-width: 801px) and (max-width: 940px) {
+    .dish__button {
+        padding-inline: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .combo__item {
+        width: 65px;
+    }
+
+    .combo__caption {
+        font-size: 14px;
+    }
+}
