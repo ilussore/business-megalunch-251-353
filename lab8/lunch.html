@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Собрать ланч — Бизнес-Мегаланч</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lunch.css">
+    <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Бизнес-Мегаланч</h1>
+        <nav class="nav">
+            <a href="index.html" class="nav__link">Главная</a>
+            <a href="lunch.html" class="nav__link active" aria-current="page">Собрать ланч</a>
+            <a href="checkout.html" class="nav__link">Оформить заказ</a>
+            <a href="#contacts" class="nav__link">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div id="menu-status" class="menu-status" role="status">
+            <span>Загружаем меню…</span>
+            <button type="button" id="retry" hidden>Повторить запрос</button>
+        </div>
+        <section class="combos">
+            <h2 class="section__title">Доступные для заказа комбо</h2>
+            <div class="combos__grid">
+                <div class="combo">
+                    <div class="combo__item">
+                        <img src="images/icons/soup.png" alt="Суп" class="combo__img">
+                        <p class="combo__caption">Суп</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/main.png" alt="Главное блюдо" class="combo__img">
+                        <p class="combo__caption">Главное блюдо</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/salad.png" alt="Салат" class="combo__img">
+                        <p class="combo__caption">Салат</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/drink.png" alt="Напиток" class="combo__img">
+                        <p class="combo__caption">Напиток</p>
+                    </div>
+                </div>
+                <div class="combo">
+                    <div class="combo__item">
+                        <img src="images/icons/soup.png" alt="Суп" class="combo__img">
+                        <p class="combo__caption">Суп</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/main.png" alt="Главное блюдо" class="combo__img">
+                        <p class="combo__caption">Главное блюдо</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/drink.png" alt="Напиток" class="combo__img">
+                        <p class="combo__caption">Напиток</p>
+                    </div>
+                </div>
+                <div class="combo">
+                    <div class="combo__item">
+                        <img src="images/icons/soup.png" alt="Суп" class="combo__img">
+                        <p class="combo__caption">Суп</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/salad.png" alt="Салат" class="combo__img">
+                        <p class="combo__caption">Салат</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/drink.png" alt="Напиток" class="combo__img">
+                        <p class="combo__caption">Напиток</p>
+                    </div>
+                </div>
+                <div class="combo">
+                    <div class="combo__item">
+                        <img src="images/icons/main.png" alt="Главное блюдо" class="combo__img">
+                        <p class="combo__caption">Главное блюдо</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/salad.png" alt="Салат" class="combo__img">
+                        <p class="combo__caption">Салат</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/drink.png" alt="Напиток" class="combo__img">
+                        <p class="combo__caption">Напиток</p>
+                    </div>
+                </div>
+                <div class="combo">
+                    <div class="combo__item">
+                        <img src="images/icons/main.png" alt="Главное блюдо" class="combo__img">
+                        <p class="combo__caption">Главное блюдо</p>
+                    </div>
+                    <div class="combo__item">
+                        <img src="images/icons/drink.png" alt="Напиток" class="combo__img">
+                        <p class="combo__caption">Напиток</p>
+                    </div>
+                </div>
+                <div class="combo combo_dessert">
+                    <div class="combo__item">
+                        <img src="images/icons/dessert.png" alt="Десерт" class="combo__img">
+                        <p class="combo__caption">Десерт</p>
+                        <p class="combo__note">Можно добавить к любому ланчу</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section" id="soups">
+            <h2 class="section__title">Выберите суп</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="fish">рыбный</button>
+                <button type="button" class="filter" data-kind="meat">мясной</button>
+                <button type="button" class="filter" data-kind="veg">вегетарианский</button>
+            </div>
+            <div class="dishes" data-category="soup"></div>
+        </section>
+
+        <section class="menu-section" id="main-dishes">
+            <h2 class="section__title">Выберите главное блюдо</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="fish">рыбное</button>
+                <button type="button" class="filter" data-kind="meat">мясное</button>
+                <button type="button" class="filter" data-kind="veg">вегетарианское</button>
+            </div>
+            <div class="dishes" data-category="main"></div>
+        </section>
+
+        <section class="menu-section" id="salads">
+            <h2 class="section__title">Выберите салат или стартер</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="fish">рыбный</button>
+                <button type="button" class="filter" data-kind="meat">мясной</button>
+                <button type="button" class="filter" data-kind="veg">вегетарианский</button>
+            </div>
+            <div class="dishes" data-category="salad"></div>
+        </section>
+
+        <section class="menu-section" id="drinks">
+            <h2 class="section__title">Выберите напиток</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="cold">холодный</button>
+                <button type="button" class="filter" data-kind="hot">горячий</button>
+            </div>
+            <div class="dishes" data-category="drink"></div>
+        </section>
+
+        <section class="menu-section" id="desserts">
+            <h2 class="section__title">Выберите десерт</h2>
+            <div class="filters">
+                <button type="button" class="filter" data-kind="small">маленькая порция</button>
+                <button type="button" class="filter" data-kind="medium">средняя порция</button>
+                <button type="button" class="filter" data-kind="large">большая порция</button>
+            </div>
+            <div class="dishes" data-category="dessert"></div>
+        </section>
+
+        <div class="checkout-panel" aria-live="polite" hidden>
+            <div>
+                <span>Стоимость заказа</span>
+                <strong id="total"></strong>
+                <small id="hint"></small>
+            </div>
+            <a id="checkout-link" role="link" aria-disabled="true">Перейти к оформлению</a>
+        </div>
+    </main>
+
+    <footer class="footer" id="contacts">
+        <p class="footer__text">Бизнес-Мегаланч - доставка бизнес-ланчей по Москве</p>
+        <p class="footer__text">Адрес кухни: г. Москва, ул. Большая Семёновская, д. 38</p>
+        <p class="footer__text">Телефон: <a href="tel:+74950000000" class="footer__link">+7 (495) 000-00-00</a></p>
+        <p class="footer__text">Email: <a href="mailto:info@megalunch.example" class="footer__link">info@megalunch.example</a></p>
+        <p class="footer__text">Работаем ежедневно с 7:00 до 23:00</p>
+    </footer>
+
+    <script src="js/dishes.js"></script>
+    <script src="js/display.js"></script>
+    <script src="js/order.js"></script>
+    <script src="js/filter.js"></script>
+    <script src="js/check.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>
