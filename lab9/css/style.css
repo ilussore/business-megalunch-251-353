@@ -1,0 +1,280 @@
+/* rubik-cyrillic-wght-normal */
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url(../fonts/rubik-cyrillic.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* rubik-latin-wght-normal */
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url(../fonts/rubik-latin.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ===== Общие стили для всех страниц ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* Футер всегда внизу: body - флекс-колонка на всю высоту окна */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #222222;
+    background-color: #fafafa;
+}
+
+/* ===== Шапка ===== */
+
+.header {
+    margin: 0;
+    padding: 20px 40px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.header__title {
+    margin: 0 0 15px 0;
+    font-size: 36px;
+    font-weight: 700;
+    color: #d6336c;
+}
+
+.nav {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav__link {
+    font-family: 'Rubik', sans-serif;
+    font-size: 18px;
+    color: #222222;
+    text-decoration: none;
+}
+
+.nav__link:hover {
+    color: #d6336c;
+}
+
+/* Активный пункт меню (текущая страница) */
+.nav__link.active {
+    color: #d6336c;
+}
+
+/* ===== Основное содержимое ===== */
+
+.main {
+    flex: 1;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 40px;
+    max-width: 1200px;
+}
+
+.section__title {
+    margin: 30px 0 15px 0;
+    font-size: 28px;
+    font-weight: 500;
+    color: #222222;
+}
+
+/* Блок "О нас" */
+.about__img {
+    width: 600px;
+    height: auto;
+    border-radius: 20px;
+}
+
+.about__text {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #444444;
+}
+
+/* Блок "Преимущества" */
+.advantages__item {
+    margin-bottom: 8px;
+    font-size: 18px;
+    color: #444444;
+}
+
+/* Блок "Популярные блюда" - таблица */
+.popular__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 18px;
+    background-color: #ffffff;
+}
+
+.popular__table th,
+.popular__table td {
+    padding: 12px 15px;
+    border: 1px solid #dddddd;
+    text-align: left;
+}
+
+.popular__table th {
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #d6336c;
+}
+
+/* ===== Футер ===== */
+
+.footer {
+    margin: 40px 0 0 0;
+    padding: 30px 40px;
+    background-color: black;
+    color: white;
+}
+
+.footer__text {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+}
+
+.footer__link {
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    color: white;
+    text-decoration: none;
+}
+
+.footer__link:hover {
+    color: #d6336c;
+}
+
+/* ===== Адаптивность главной страницы ===== */
+
+@media (max-width: 800px) {
+    .about__img {
+        width: 500px;
+    }
+
+    .nav {
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 600px) {
+    .header,
+    .main,
+    .footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .header__title {
+        text-align: center;
+    }
+
+    .nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav__link {
+        font-size: 22px;
+    }
+
+    .about__img {
+        width: 100%;
+    }
+
+    .popular__table {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .popular__table {
+        font-size: 14px;
+    }
+
+    .popular__table th,
+    .popular__table td {
+        padding: 8px 6px;
+    }
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+.header__title {
+    overflow-wrap: anywhere;
+}
+
+.menu-status, .api-access, .notice {
+    padding: 14px 18px;
+    background: #fff1f6;
+    border-radius: 14px;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+.menu-status button, .api-access button {
+    background: transparent;
+    border: 0;
+    padding: 5px;
+    color: #a31b4a;
+    text-decoration: underline;
+    font: inherit;
+    cursor: pointer;
+}
+
+.main a, .order a {
+    color: #b32053;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: .6;
+}
+
+:focus-visible {
+    outline: 3px solid #aa1d4e;
+    outline-offset: 3px;
+}
+
+@media (max-width: 500px) {
+    .popular__table {
+        table-layout: fixed;
+        overflow-wrap: anywhere;
+    }
+
+    .popular__table th, .popular__table td {
+        padding: 8px 5px;
+    }
+
+    .popular__table th:first-child {
+        width: 32%;
+    }
+
+    .popular__table th:last-child {
+        width: 18%;
+    }
+}
+
+@media (max-width: 380px) {
+    .header__title {
+        font-size: 30px;
+    }
+}
